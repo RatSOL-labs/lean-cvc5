@@ -1,3 +1,14 @@
+> **Unofficial fork.** This is RatSOL-labs' fork of [abdoo8080/lean-cvc5](https://github.com/abdoo8080/lean-cvc5), based on upstream commit [`25ee3a8`](https://github.com/abdoo8080/lean-cvc5/commit/25ee3a853ba38bfdcac65c146331fe8320a380ab), which is licensed under the Apache License 2.0 (see [`LICENSE`](LICENSE) and [`AUTHORS`](AUTHORS)). It is not affiliated with or endorsed by the authors of lean-cvc5 or cvc5. [`ratsol-lean`](https://github.com/RatSOL-labs/ratsol-lean), the Lean core of [RatSOL](https://ratsol.dev), requires it by a `ratsol-v*` tag.
+>
+> Only the build changes, in [`lakefile.lean`](lakefile.lean); the Lean and C++ code is upstream's.
+>
+> - The build has the SHA-256 of every archive it downloads. If a file is another one, the build stops before unpacking it. Upstream downloads cvc5's library without a check, and the files of a GitHub release can be replaced after it is published.
+> - Lake does not download the release archive of this package. On Linux, the build takes only `ffi.o` from upstream's archive, after checking its SHA-256, so `clang` and `libc++` are not needed there. On macOS it compiles `ffi/ffi.cpp` with `clang`.
+> - cvc5 is downloaded again when its URL or its hash changes. Upstream's build does not notice such a change, and goes on using the library it has.
+> - macOS and Linux, on x86_64 and arm64, are supported. Windows is not.
+>
+> [`test/archive-hashes.sh`](test/archive-hashes.sh) checks that the build refuses a changed archive. The instructions below are upstream's.
+
 # Lean cvc5 FFI
 
 ## Overview
